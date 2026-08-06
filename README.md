@@ -1,5 +1,5 @@
-![](maven-fuzzy-factory-year1-analysis/Images/Background.png)
-## Year 1 Website Performance & A/B Test Analysis
+<img width="1536" height="1024" alt="Image" src="https://github.com/user-attachments/assets/ccb7d031-72a5-4baf-8dd5-4cab994b8f8f" />
+# Year 1 Website Performance & A/B Test Analysis
 *Prepared for: Head of Marketing*
 
 *Analysis period: March 19, 2012 - March 19, 2013 (Company Year 1)*
@@ -12,7 +12,7 @@ Maven Fuzzy Factory is an online retailer of children's toys. The company launch
 The Head of Marketing has requested a review of the company's first year of operation ahead of a board meeting. The goal is to tell the growth story using trended performance data, and to quantify the impact of two live experiments the team ran during the year: a landing page test (/home vs /lander-1) and a billing page test (/billing vs /billing-2).
 ## 1\.1 The database
 The analysis is based on the Maven Fuzzy Factory sample database provided by Maven Analytics Data Playground, a simulated e-commerce dataset designed for SQL and business analytics practice. Dataset source: https://mavenanalytics.io/data-playground/toy-store-e-commerce-database The database models the end-to-end customer journey, from website visits to completed orders and refunds. It consists of six related tables connected through primary and foreign key relationships. The ERD below illustrates the database schema used throughout this project.
-
+<img width="1536" height="1024" alt="Image" src="https://github.com/user-attachments/assets/156de4f4-77df-485c-95b1-30912bef90b7" />
 ### Database Overview
 
 | Table                  | Description                                                                                                                |
@@ -25,7 +25,7 @@ The analysis is based on the Maven Fuzzy Factory sample database provided by Mav
 | **order_item_refunds** | Records refunded order items and refund amounts.                                                                           |
 
 The primary analytical workflow follows the customer journey:
-![](Customer_journey_flow.png)
+<img width="1971" height="798" alt="Image" src="https://github.com/user-attachments/assets/ff8d3bdc-8e7b-4484-b350-feda24fcbbfb" />
 This relational structure enables conversion funnel analysis, traffic attribution, revenue analysis, A/B testing, and customer behavior evaluation.
 ## 1\.2 Data scope and integrity checks
 Before analysis, the underlying data was profiled directly rather than assumed from a reference template. Two issues were identified and corrected:
@@ -63,9 +63,9 @@ WHERE ws.created_at >= '2012-03-19' AND ws.created_at < '2013-03-19'
 GROUP BY DATEFROMPARTS(YEAR(ws.created_at), MONTH(ws.created_at), 1)  
 ORDER BY year_month;
 ```
-![](q1_sessions_orders.png)
+<img width="1350" height="675" alt="Image" src="https://github.com/user-attachments/assets/dc7967c1-8dad-4a78-9eba-e41bc6402814" />
 
-![](q1b_cvr_trend.png)
+<img width="1350" height="570" alt="Image" src="https://github.com/user-attachments/assets/a101d1d1-ce8e-4479-8e40-8ad8e34809d8" />
 
 **Insight:** Sessions grew roughly 7x over the year (1,879 to a peak of 14,011 in November), and the conversion rate nearly doubled, from 3.19% to a Year-1 high of 6.93% in February 2013. Growth is not simply a traffic story: the site is converting a growing share of that traffic, which is the healthier version of growth to report to the board. November's session spike (14,011, well above the surrounding months) lines up with typical holiday shopping seasonality for a toy retailer and is worth flagging as a one-off peak rather than a new baseline.
 ## Q2. How has the traffic channel mix evolved month over month?
@@ -87,8 +87,8 @@ WHERE ws.created_at >= '2012-03-19' AND ws.created_at < '2013-03-19'
 GROUP BY DATEFROMPARTS(YEAR(ws.created_at), MONTH(ws.created_at), 1), ...  
 ORDER BY year_month, sessions DESC;
 ```
+<img width="1425" height="750" alt="Image" src="https://github.com/user-attachments/assets/5b47fd9c-6ebc-4aa6-8fc1-3b02a27b0a28" />
 
-![](q2_channel_mix.png)
 **Insight:** gsearch nonbrand fell from 98.6% of traffic in March 2012 to roughly 60-65% by early 2013 - not because it shrank, but because bsearch nonbrand (introduced around August 2012) and organic/direct traffic both grew steadily alongside it. By January 2013, organic search and direct traffic combined already made up close to 20% of sessions, indicating the brand is starting to generate some traffic on its own rather than relying entirely on paid search.
 ## Q3. Which channels convert best?
 ```
@@ -113,8 +113,7 @@ GROUP BY
     END 
 ORDER BY total_sessions DESC;
 ```
-
-![](q3_channel_cvr.png)
+<img width="1275" height="630" alt="Image" src="https://github.com/user-attachments/assets/af2ddccb-c423-4a5b-989c-b5ad2dcd2635" />
 
 **Insight:** gsearch nonbrand brings by far the most volume (56,262 sessions) but has the lowest conversion rate of any channel at 4.24%. Every smaller channel converts better: bsearch brand leads at 6.28%, followed by gsearch brand (6.16%), organic search (5.80%) and direct (5.52%). This is the classic volume-versus-quality trade-off - gsearch nonbrand is still the right channel to fund because of its scale, but the gap suggests there is real headroom to improve nonbrand conversion (for example through better landing pages, which Q4 examines directly), rather than assuming more nonbrand spend alone will keep lifting orders at the same rate.
 ## Q4. Did the new /lander-1 landing page outperform /home?
@@ -134,7 +133,7 @@ LEFT JOIN orders o ON slp.website_session_id = o.website_session_id
 GROUP BY landing_page;
 ```
 
-![](q4_home_vs_lander1.png)
+<img width="900" height="630" alt="Image" src="https://github.com/user-attachments/assets/422c1594-1e49-4c76-a24f-2ba5eaa8e093" />
 
 |**Landing page**|**Sessions**|**Orders**|**CVR**|
 | :- | :- | :- | :- |
@@ -158,7 +157,7 @@ WHERE wp.created_at BETWEEN '2012-09-10' AND '2013-01-05'
 GROUP BY wp.pageview_url;
 ```
 
-![](q5_billing_test.png)
+<img width="900" height="630" alt="Image" src="https://github.com/user-attachments/assets/82cad29e-14be-4bd3-945f-a4b63e82f2e7" />
 
 **Insight:** /billing-2 generated $31.02 in revenue per session versus $22.64 for /billing - an $8.38 lift, roughly 37% higher, on almost identical sample sizes (1,650 vs 1,656 sessions). Because the sample sizes are near-equal and the window is a genuine concurrent overlap, this is the cleanest test result in the whole report and the one the board can act on with the most confidence.
 ## Q6. Did the first new product launch change purchasing behavior?
@@ -175,7 +174,7 @@ WHERE o.created_at BETWEEN DATEADD(DAY,-30,'2013-01-06') AND DATEADD(DAY,30,'201
 GROUP BY CASE WHEN o.created_at < '2013-01-06' THEN 'pre-launch' ELSE 'post-launch'
 ```
 
-![[q6_launch_aov.png]]
+<img width="975" height="630" alt="Image" src="https://github.com/user-attachments/assets/6c12c7a2-a325-4068-94ba-8d6e17e1fb80" />
 
 |**Period**|**Orders**|**Avg items/order**|**AOV**|
 | :- | :- | :- | :- |
@@ -223,7 +222,7 @@ FROM #funnel_flags
 GROUP BY landing_page;
 ```
 
-![](q7_funnel.png)
+<img width="1275" height="675" alt="Image" src="https://github.com/user-attachments/assets/0b8b42ab-02b0-4dfe-8091-170cf4341d63" />
 
 **Insight:** /lander-1 leads /home at every single step of the funnel, and the gap is largest at the very first step: 47.41% of /lander-1 sessions click through to /products versus 41.37% for /home (a 6-point gap). By the thank-you page the gap narrows to about 1.2 points (4.41% vs 3.22%). This pattern indicates /lander-1's advantage comes primarily from a stronger first impression that pulls more visitors into the funnel at all - not from fixing a specific downstream step like checkout or shipping. Any future landing page iteration should prioritize protecting or improving that top-of-funnel engagement rate.
 # 4\. Insight Summary and Recommendations
