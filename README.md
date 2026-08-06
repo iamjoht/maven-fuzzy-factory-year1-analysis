@@ -51,7 +51,7 @@ Before analysis, the underlying data was profiled directly rather than assumed f
 # 3\. Analysis and Visualization
 ## Q1. How did sessions and orders trend over Year 1?
 
-```
+```sql
 SELECT  
     DATEFROMPARTS(YEAR(ws.created_at), MONTH(ws.created_at), 1) AS year_month,  
     COUNT(DISTINCT ws.website_session_id) AS total_sessions,  
@@ -70,7 +70,7 @@ ORDER BY year_month;
 
 **Insight:** Sessions grew roughly 7x over the year (1,879 to a peak of 14,011 in November), and the conversion rate nearly doubled, from 3.19% to a Year-1 high of 6.93% in February 2013. Growth is not simply a traffic story: the site is converting a growing share of that traffic, which is the healthier version of growth to report to the board. November's session spike (14,011, well above the surrounding months) lines up with typical holiday shopping seasonality for a toy retailer and is worth flagging as a one-off peak rather than a new baseline.
 ## Q2. How has the traffic channel mix evolved month over month?
-```
+```sql
 SELECT  
     DATEFROMPARTS(YEAR(ws.created_at), MONTH(ws.created_at), 1) AS year_month,  
     CASE  
@@ -92,7 +92,8 @@ ORDER BY year_month, sessions DESC;
 
 **Insight:** gsearch nonbrand fell from 98.6% of traffic in March 2012 to roughly 60-65% by early 2013 - not because it shrank, but because bsearch nonbrand (introduced around August 2012) and organic/direct traffic both grew steadily alongside it. By January 2013, organic search and direct traffic combined already made up close to 20% of sessions, indicating the brand is starting to generate some traffic on its own rather than relying entirely on paid search.
 ## Q3. Which channels convert best?
-```
+
+```sql
 SELECT
     CASE
         WHEN ws.utm_source IS NOT NULL THEN ws.utm_source + ' - ' + ISNULL(ws.utm_campaign, 'n/a')
@@ -120,7 +121,7 @@ ORDER BY total_sessions DESC;
 ## Q4. Did the new /lander-1 landing page outperform /home?
 *Scope note: this comparison is restricted to gsearch nonbrand sessions between Jun 19, 2012 and Mar 10, 2013 - the only channel and page combination where /home and /lander-1 ran concurrently as a true control/treatment split. Other channels (bsearch, organic, direct) were never routed to /lander-1 and are excluded from this specific test.*
 
-```
+```sql
 -- session's first pageview within the test window, restricted to  
 -- gsearch nonbrand, landing page = /home or /lander-1  
 WITH session_first_pv AS (...), session_landing_page AS (...)  
@@ -145,7 +146,7 @@ GROUP BY landing_page;
 ## Q5. Did the new /billing-2 page increase revenue per session?
 *Scope note: both billing pages existed simultaneously only between Sep 10, 2012 and Jan 5, 2013 - after that date /billing was retired. This is the only period where the comparison is a true concurrent test rather than a before/after comparison confounded by seasonality.*
 
-```
+```sql
 SELECT  
     wp.pageview_url AS billing_version,  
     COUNT(DISTINCT wp.website_session_id) AS sessions,  
@@ -164,7 +165,7 @@ GROUP BY wp.pageview_url;
 ## Q6. Did the first new product launch change purchasing behavior?
 *The Forever Love Bear launched on Jan 6, 2013. Orders placed in the 30 days before versus the 30 days after launch were compared.*
 
-```
+```sql
 SELECT  
     CASE WHEN o.created_at < '2013-01-06' THEN 'pre-launch' ELSE 'post-launch' END AS period,  
     COUNT(DISTINCT o.order_id) AS total_orders,  
@@ -186,7 +187,7 @@ GROUP BY CASE WHEN o.created_at < '2013-01-06' THEN 'pre-launch' ELSE 'post-laun
 ## Q7. What does the full funnel look like for /home versus /lander-1?
 *This extends the Q4 result by showing where in the funnel /lander-1 pulls ahead of /home, using the same gsearch-nonbrand, concurrent-window scope.*
 
-```
+```sql
 --Remove existing temporary table to avoid duplication errors
 IF OBJECT_ID('tempdb..#funnel_flags') IS NOT NULL DROP TABLE #funnel_flags;
 --Identify whether each session reached key funnel steps from landing page to purchase completion
