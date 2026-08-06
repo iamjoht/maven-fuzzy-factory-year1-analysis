@@ -1,4 +1,5 @@
 <img width="1536" height="1024" alt="Image" src="https://github.com/user-attachments/assets/ccb7d031-72a5-4baf-8dd5-4cab994b8f8f" />
+
 # Year 1 Website Performance & A/B Test Analysis
 *Prepared for: Head of Marketing*
 
